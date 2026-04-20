@@ -1,0 +1,14 @@
+<h1>Статьи автора: {{ author.name }}</h1>
+<p>{{ author.bio|linebreaks }}</p>
+<ul>
+    {% for article in articles %}
+    <li>
+        <a href="{% url 'article_detail' article.pk%}">{{ article.title }}</a>
+        ({{ article.created_at|date:"d.m.Y" }})
+    </li>
+
+    {% empty %}
+    <li>У этого автора пока нет статей</li>
+    {% endfor%}
+</ul>
+<p><a href="{% url 'article_list' %}">← Все статьи</a></p>

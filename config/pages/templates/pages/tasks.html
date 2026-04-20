@@ -1,0 +1,13 @@
+{% extends "pages/base.html" %}
+
+{% block title %} To do list {% endblock %}
+
+{% block content %}
+<ul>
+    {% for task in tasks %}
+    <l1>
+        {{ task.created_ad }} | {{ task.title }} | Выполнено: {{ task.completed }}
+    </l1>
+    {% endfor %}
+</ul>
+{% endblock %}

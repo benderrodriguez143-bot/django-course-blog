@@ -1,0 +1,22 @@
+{% extends "pages/base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SHoPPinG{% endblock %}</title>
+</head>
+<body>
+{% block content %}
+<ul>
+    {% for item in items %}
+    <li>
+        {{ item.name }}
+        {% if item.important %}
+            <strong style="color: red;">Wichtig!</strong>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
+</body>
+</html>

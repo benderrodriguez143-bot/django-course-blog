@@ -1,0 +1,19 @@
+<h1>Категория: {{ category.name }}</h1>
+<p>{{ category.description }}</p>
+<p>Статьей в этой категории: {{ category.articles.count }}</p>
+
+
+<ul>
+    {% for article in articles %}
+        <li>
+            <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+            {% if article.author %}
+                <p>Автор: {{ article.author.name }}</p>
+            {% endif %}
+            ({{ article.created_at|date:"d.m.Y" }}
+        </li>
+    {% empty %}
+        <li>В этой категории пока нет статей.</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'article_list' %}">← Все статьи</a></p>

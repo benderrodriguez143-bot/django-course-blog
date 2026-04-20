@@ -1,0 +1,44 @@
+<h1>{{ article.title }}</h1>
+<p><strong>Категория: </strong>{{ article.category.name }}</p>
+{% if article.author %}
+     <p><strong>Автор: </strong>{{article.author.name }}</p>
+{% else %}
+     <p><strong>Автор:</strong> не указан</p>
+
+{% endif %}
+<p><em>Опубликовано: {{ article.created_at|date:"d.m.Y H:i" }}</em></p>
+<hr>
+<div>
+    {{ article.content|linebreaks }}
+</div>
+
+<!-- Блок комментариев -->
+<h3>Комментарии ({{ comments.count }})</h3>
+{% if comments %}
+    {% for comment in comments %}
+        <div style="border-bottom: 1px solid #ccc; margin-bottom: 10px;">
+            <strong>{{ comment.author_name }}</strong>
+            <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+            <p>{{ comment.text|linebreaks }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет комментариев. Будьте первым!</p>
+{% endif %}
+<h4>Добавить комментарий</h4>
+<!-- Форма добавления комментария -->
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить</button>
+</form>
+<a href="{% url 'article_edit' article.pk %}">Редактировать</a>
+<a href="{% url 'article_delete' article.pk %}">Удалить</a>
+<ul>
+    {% for tag in article.tags.all %}
+    <li>
+        {{ tag.name }}
+    </li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'article_list' %}">← Назад к списку</a></p>

@@ -1,0 +1,16 @@
+{% extends "pages/base.html" %}
+{% block title %}mY fRiEnDs{% endblock %}
+
+{% block content %}
+<h1>Список топ каперов</h1>
+<ul>
+    {% for person in people %}
+    <li>
+        {{ person.name }} | {{ person.age }} лет | {{ person.email }}
+    </li>
+    {% empty %}
+       <li>Пока никого нет.</li>
+    {% endfor %}
+
+</ul>
+{% endblock %}
